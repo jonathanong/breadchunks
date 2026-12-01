@@ -26,7 +26,7 @@
     "build": "napi build --platform --release && node patch.js",
     "build:debug": "napi build --platform && node patch.js",
     "test": "node --test __test__/*.spec.mjs",
-    "coverage": "c8 node --test __test__/*.spec.mjs"
+    "coverage": "node --test --experimental-test-coverage --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info __test__/*.spec.mjs"
   },
   "napi": {
     "binaryName": "breadchunks",
@@ -39,10 +39,10 @@
     ]
   },
   "devDependencies": {
-    "@napi-rs/cli": "^3.6.2",
-    "c8": "^12.0.0"
+    "@napi-rs/cli": "^3.6.2"
   },
   "engines": {
     "node": ">= 18"
-  }
+  },
+  "packageManager": "pnpm@12.25.1"
 }

@@ -31,10 +31,17 @@ jobs:
       - name: Cache Rust build artifacts
         uses: Swatinem/rust-cache@v2
 
+      - name: Set up pnpm
+        uses: pnpm/action-setup@9bbca1e9dc2902adb87e8780fe5c98796985a62d # v6.1.1
+        with:
+          package_json_file: package/package.json
+
       - name: Set up Node.js
         uses: actions/setup-node@v7
         with:
           node-version: 20
+          cache: pnpm
+          cache-dependency-path: package/pnpm-lock.yaml
 
       - name: Check formatting
         run: cargo fmt --all -- --check
@@ -63,12 +70,12 @@ jobs:
 
       - name: Install Node dependencies
         working-directory: package
-        run: npm install
+        run: pnpm install --frozen-lockfile
 
       - name: Build native module
         working-directory: package
-        run: npm run build:debug
+        run: pnpm run build:debug
 
       - name: Run Node tests
         working-directory: package
-        run: npm test
+        run: pnpm test

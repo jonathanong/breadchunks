@@ -119,9 +119,9 @@ cargo llvm-cov --html   # opens target/llvm-cov/html/index.html
 
 # Node package (requires Rust toolchain + Node 18+)
 cd package
-npm install
-npm run build:debug
-npm test
+pnpm install
+pnpm run build:debug
+pnpm test
 ```
 
 ## Releasing
