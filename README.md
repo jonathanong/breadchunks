@@ -117,11 +117,14 @@ cd crate
 cargo test
 cargo llvm-cov --html   # opens target/llvm-cov/html/index.html
 
-# Node package (requires Rust toolchain + Node 18+)
+# Node package (requires Rust toolchain + Node 26, which CI uses;
+# `pnpm run coverage` needs Node 22+ for the lcov reporter)
+npm install -g corepack   # Node 25+ no longer bundles Corepack
+corepack enable           # uses the pnpm version pinned in package/package.json's packageManager field
 cd package
-npm install
-npm run build:debug
-npm test
+pnpm install
+pnpm run build:debug
+pnpm test
 ```
 
 ## Releasing
